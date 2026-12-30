@@ -291,16 +291,16 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 @keyframes fall{0%{transform:rotate(36deg)}33%{transform:translate(-4vmin,37vmax) rotate(213deg) scaleX(.55)}70%{transform:translate(5vmin,74vmax) rotate(420deg)}100%{transform:translate(-3vmin,110vmax) rotate(630deg)}}
 @media(prefers-reduced-motion:reduce){.petals{display:none}}
 .lobbyInner{position:relative;width:min(87cqw,146cqh);font:700 min(2.8cqh,1.78cqw)/1.2 var(--print)}
-.lobbyHead,.gridRow,.lobbyBottom{display:flex;align-items:center;justify-content:space-between}
+.lobbyHead,.lobbyBottom{display:flex;align-items:center;justify-content:space-between}
 .lobbyHead{position:relative;justify-content:center}
 #lobby button{font:inherit;color:#204e48;background:#fff6dbf5;border:1px solid #f1deb3;border-radius:.32em;box-shadow:0 3px 8px #102e3044,inset 0 0 0 3px #fff8df,inset 0 0 0 4px #a98a5355;height:2.5em;padding:0 1.25em}
 #lobby button:hover{filter:brightness(1.07)}
 #lobby .lobbyHead button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-.gridRow,.lobbyBottom{background:#103f3dd9;border:1px solid #eedba594;border-radius:.4em;box-shadow:0 3px 14px #143e3845;backdrop-filter:blur(5px)}
-.gridRow{margin:3.4cqh 0 2.25cqh;padding:.55em 1.15em}
-.gridRow b{font-size:1.15em;letter-spacing:.15em}
-.gridRow span{font-size:.9em}
-#circuits{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw}
+.lobbyBottom{background:#103f3dd9;border:1px solid #eedba594;border-radius:.4em;box-shadow:0 3px 14px #143e3845;backdrop-filter:blur(5px)}
+
+
+
+#circuits{margin-top:5.8cqh;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw}
 #lobby .course{position:relative;overflow:hidden;flex-direction:column;justify-content:flex-end;height:min(41cqh,24cqw);padding:.25em .2em 1.2em;border-radius:6em 6em .48em .48em;background:linear-gradient(104deg,#fff9e6,#f3e6bf);box-shadow:0 5px 14px #173c3d69,inset 0 0 0 .24em #fff6dd,inset 0 0 0 .3em #a5986c99;transition:transform .2s}
 #lobby .course:before{content:"";position:absolute;inset:.45em .45em 5em;border-radius:5.7em 5.7em .1em .1em;background:linear-gradient(0deg,#f6edce,transparent 15%),var(--photo) center 57%/cover;filter:sepia(.2) saturate(.87)}
 .course strong{font-size:1.34em;letter-spacing:.055em;margin-bottom:.25em}
@@ -344,10 +344,10 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
  width:var(--keySize);height:var(--keySize);border-radius:12%;font-size:calc(var(--keySize)*.288);font-weight:800}
 #stage.mobile #standing{top:46cqh;padding:.76cqh 1.25cqw}
 #stage.mobile #drive,#stage.mobile #hint{max-width:52cqw;white-space:normal;text-align:center;font-size:clamp(12px,2.8cqh,18px)}
-#stage.mobile .gridRow span{font-size:0}
-#stage.mobile .gridRow span:after{content:"自动前进　·　按住箭头转向　·　点按跳跃";font-size:min(2.25cqh,1.5cqw)}
 
-@container (max-height:500px){#stage.mobile .lobbyInner{width:min(93cqw,166cqh);font-size:min(3.35cqh,2.15cqw)}#stage.mobile #lobby .course{height:min(42cqh,26cqw);padding-bottom:.8em}#stage.mobile .lobbyBottom{padding:.45em .75em}#stage.mobile #lobby .course:before{bottom:4.4em}#stage.mobile .gridRow{margin:2.4cqh 0 2.3cqh}#stage.mobile .gridRow span:after{font-size:2.8cqh}}</style></head><body>
+
+
+@container (max-height:500px){#stage.mobile .lobbyInner{width:min(93cqw,166cqh);font-size:min(3.35cqh,2.15cqw)}#stage.mobile #lobby .course{height:min(42cqh,26cqw);padding-bottom:.8em}#stage.mobile .lobbyBottom{padding:.45em .75em}#stage.mobile #lobby .course:before{bottom:4.4em}}</style></head><body>
 <button id="expand" title="切换全屏 (F)"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="28" height="24" rx="5"/><path class="grow" d="M18 9h7v7m0-7-7 7M14 23H7v-7m0 7 7-7"/><path class="shrink" d="M25 16h-7V9m0 7 7-7M7 16h7v7m0-7-7 7"/></svg><span id="expandLabel">全屏游玩</span></button><main id="stage">
 <canvas id="view"></canvas>
 <svg style="position:absolute;width:0;height:0"><defs><symbol id="wedge" viewBox="0 0 64 54"><g stroke="#a75412" stroke-width="2.7" stroke-linejoin="round"><path fill="#ffcb23" d="M5 25 32 6Q46 6 59 16V39L5 49Z"/><path d="M5 25 32 6Q46 6 59 16Z" fill="#ffed74"/></g><g fill="#e98910"><circle cx="17" cy="35" r="4.7"/><circle cx="35" cy="38" r="3"/><circle cx="46" cy="28" r="5.4"/><ellipse cx="33" cy="15" rx="5" ry="2.8"/></g></symbol></defs></svg>
@@ -370,7 +370,7 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 <section id="lobby" hidden><div class="petals" aria-hidden="true"><i style="left:0%;animation-duration:14s;animation-delay:-0s"></i><i style="left:47%;animation-duration:15s;animation-delay:-13s"></i><i style="left:94%;animation-duration:16s;animation-delay:-9s"></i><i style="left:42%;animation-duration:17s;animation-delay:-5s"></i><i style="left:89%;animation-duration:18s;animation-delay:-1s"></i><i style="left:37%;animation-duration:19s;animation-delay:-14s"></i><i style="left:84%;animation-duration:20s;animation-delay:-10s"></i><i style="left:32%;animation-duration:21s;animation-delay:-6s"></i><i style="left:79%;animation-duration:22s;animation-delay:-2s"></i><i style="left:27%;animation-duration:14s;animation-delay:-15s"></i><i style="left:74%;animation-duration:15s;animation-delay:-11s"></i><i style="left:22%;animation-duration:16s;animation-delay:-7s"></i><i style="left:69%;animation-duration:17s;animation-delay:-3s"></i><i style="left:17%;animation-duration:18s;animation-delay:-16s"></i><i style="left:64%;animation-duration:19s;animation-delay:-12s"></i><i style="left:12%;animation-duration:20s;animation-delay:-8s"></i><i style="left:59%;animation-duration:21s;animation-delay:-4s"></i><i style="left:7%;animation-duration:22s;animation-delay:-0s"></i><i style="left:54%;animation-duration:14s;animation-delay:-13s"></i><i style="left:2%;animation-duration:15s;animation-delay:-9s"></i><i style="left:49%;animation-duration:16s;animation-delay:-5s"></i><i style="left:96%;animation-duration:17s;animation-delay:-1s"></i><i style="left:44%;animation-duration:18s;animation-delay:-14s"></i><i style="left:91%;animation-duration:19s;animation-delay:-10s"></i></div>
 <div class="lobbyInner">
 <div class="lobbyHead"><h1>滚球季风</h1><button id="wide">全屏</button></div>
-<div class="gridRow"><b>三球竞速</b><span>自动前进　·　左右转向　·　空格跳跃</span></div>
+
 <div id="circuits"></div>
 <div class="lobbyBottom"><div id="tierSelect"><span>对手难度</span><button id="tier0">简单</button><button id="tier1">普通</button><button id="tier2">困难</button></div>
 <button id="beginRace">开始竞速</button></div>
