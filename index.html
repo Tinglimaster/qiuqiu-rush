@@ -272,13 +272,13 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 #meters{position:relative}
 /* 杏花与季风 */
 :root{--bloom:url("media/apricot.jpg");--print:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","HarmonyOS Sans SC",sans-serif}
-#lobby,#load{display:grid;place-items:center;inset:0;overflow:hidden;color:#fff9df;background:radial-gradient(ellipse at center,#0b454169,#12404118 82%),var(--bloom) center/cover,#377f83}
+#load{display:grid;place-items:center;inset:0;overflow:hidden;color:#fff9df;background:radial-gradient(ellipse at center,#0b454169,#12404118 82%),var(--bloom) center/cover,#377f83}
 #lobby{position:absolute;z-index:6}
 #load{position:fixed;z-index:12;text-align:center;font-family:var(--print)}
 #load article{padding:9vmin 16vmin;background:radial-gradient(ellipse,#15453fb0,transparent 70%)}
-#lobby h1,#load strong{position:relative;margin:0;font:800 min(9cqh,6.2cqw)/1.25 var(--print);letter-spacing:.075em;text-shadow:0 2px 1px #174e48,0 3px 13px #123e37,0 0 28px #1d5149}
+#load strong{position:relative;margin:0;font:800 min(9cqh,6.2cqw)/1.25 var(--print);letter-spacing:.075em;text-shadow:0 2px 1px #174e48,0 3px 13px #123e37,0 0 28px #1d5149}
 #load strong{font-size:min(11vmin,90px)}
-#lobby h1:after,#load strong:after{content:"✿";display:inline-grid;place-items:center;background:#a34832;color:#fff3d7;letter-spacing:0;font-size:.35em;width:1.35em;height:1.35em;border:1px solid #f3dfb8;box-shadow:0 0 0 2px #983f30;transform:rotate(-6deg);text-shadow:none;vertical-align:top;margin: .4em 0 0 .15em;border-radius:10%}
+#load strong:after{content:"✿";display:inline-grid;place-items:center;background:#a34832;color:#fff3d7;letter-spacing:0;font-size:.35em;width:1.35em;height:1.35em;border:1px solid #f3dfb8;box-shadow:0 0 0 2px #983f30;transform:rotate(-6deg);text-shadow:none;vertical-align:top;margin: .4em 0 0 .15em;border-radius:10%}
 #load #note{font:bold clamp(15px,3vmin,26px) var(--print);letter-spacing:.15em;text-shadow:0 2px 5px #093530;margin:3vmin auto}
 #load .line{position:relative;width:72%;margin:auto;height:3px;background:#fffad864;border-radius:6px}
 #load .line:before{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff3b9,transparent);animation:drift 2s infinite alternate ease-in-out}
@@ -290,35 +290,34 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 .petals i{position:absolute;top:-6%;width:1.25vmin;height:2.45vmin;border-radius:95% 15% 90% 30%;background:linear-gradient(35deg,#f6cea4,#fffceb 60%);animation:fall 10s linear infinite;opacity:.84}
 @keyframes fall{0%{transform:rotate(36deg)}33%{transform:translate(-4vmin,37vmax) rotate(213deg) scaleX(.55)}70%{transform:translate(5vmin,74vmax) rotate(420deg)}100%{transform:translate(-3vmin,110vmax) rotate(630deg)}}
 @media(prefers-reduced-motion:reduce){.petals{display:none}}
-.lobbyInner{position:relative;width:min(87cqw,146cqh);font:700 min(2.8cqh,1.78cqw)/1.2 var(--print)}
+#lobby{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 5%,#184e68aa,transparent 66%),repeating-linear-gradient(120deg,transparent 0 5cqw,#89ecff08 5cqw 5.1cqw),linear-gradient(120deg,#041322f7,#071729df);backdrop-filter:blur(12px);color:white;z-index:6}
+.lobbyInner{width:min(90cqw,158cqh);font-size:min(2.6cqh,1.75cqw)}
+#lobby button{border:1px solid #aecde452;background:#14344a;color:#ecfaff;border-radius:.55em;box-shadow:none;height:2.65em;padding:0 1.25em}
+#lobby button:hover{filter:brightness(1.18)}
 .lobbyHead,.lobbyBottom{display:flex;align-items:center;justify-content:space-between}
-.lobbyHead{position:relative;justify-content:center}
-#lobby button{font:inherit;color:#204e48;background:#fff6dbf5;border:1px solid #f1deb3;border-radius:.32em;box-shadow:0 3px 8px #102e3044,inset 0 0 0 3px #fff8df,inset 0 0 0 4px #a98a5355;height:2.5em;padding:0 1.25em}
-#lobby button:hover{filter:brightness(1.07)}
-#lobby .lobbyHead button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-.lobbyBottom{background:#103f3dd9;border:1px solid #eedba594;border-radius:.4em;box-shadow:0 3px 14px #143e3845;backdrop-filter:blur(5px)}
+#lobby h1{font:bold italic 8cqh/1.2 "Microsoft YaHei",sans-serif;letter-spacing:.04em;margin:0;text-shadow:0 .07em #102840}
+#lobby em{color:#65f6ff}
+#circuits{margin-top:5cqh;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+#lobby .course{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;height:min(43cqh,25cqw);padding:1.25em 1em;background:linear-gradient(transparent 35%,#03172bef 94%),var(--photo) center/cover;position:relative;border:2px solid #a7def455;overflow:hidden;transition:.18s}
+#lobby .course[aria-pressed=true]{border-color:#66ffff;box-shadow:0 0 1.3em #27f4ff44;transform:translateY(-.5cqh)}
+.course strong{font-size:1.4em;letter-spacing:.06em}
+.course small{color:#c4e5f7;margin-top:.25em}
+.course i{position:absolute;top:.6em;left:.65em;font:bold italic 1.38em Arial;background:#061d32db;padding:.1em .45em;transform:skew(-8deg)}
+#lobby .course[aria-pressed=true] i,#lobby #tierSelect button[aria-pressed=true]{background:#63f5ff;color:#042036}
+.lobbyBottom{margin-top:5cqh}
+#lobby #tierSelect{position:static;transform:none;font:inherit;background:none;box-shadow:none;border:none;padding:0;gap:.55em}
+#lobby #tierSelect span{padding:0 .6em 0 0;color:#d1e6f3}
+#lobby #beginRace{background:linear-gradient(120deg,#ffe899,#ffb744);font-size:1.22em;color:#23212b;box-shadow:0 .15em #aa5c18}
 
-
-
-#circuits{margin-top:5.8cqh;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw}
-#lobby .course{position:relative;overflow:hidden;flex-direction:column;justify-content:flex-end;height:min(41cqh,24cqw);padding:.25em .2em 1.2em;border-radius:6em 6em .48em .48em;background:linear-gradient(104deg,#fff9e6,#f3e6bf);box-shadow:0 5px 14px #173c3d69,inset 0 0 0 .24em #fff6dd,inset 0 0 0 .3em #a5986c99;transition:transform .2s}
-#lobby .course:before{content:"";position:absolute;inset:.45em .45em 5em;border-radius:5.7em 5.7em .1em .1em;background:linear-gradient(0deg,#f6edce,transparent 15%),var(--photo) center 57%/cover;filter:sepia(.2) saturate(.87)}
-.course strong{font-size:1.34em;letter-spacing:.055em;margin-bottom:.25em}
-.course small{font-size:.85em;color:#526954}
-.course i{position:absolute;top:1em;background:#174d48e8;box-shadow:0 0 0 2px #21544f;color:#fff7d9;border:1px solid #f5dfab;line-height:1.85;width:1.85em;border-radius:50%;font-style:normal}
-#lobby .course[aria-pressed=true]{transform:translateY(-.85cqh);box-shadow:0 0 0 3px #f5c970,0 0 0 5px #215448,0 7px 17px #173c3d66}
-#lobby .course[aria-pressed=true] i{background:#ab4834;box-shadow:0 0 0 2px #ab4834}
-.lobbyBottom{margin-top:3.35cqh;padding:.7em 1em}
-#lobby #tierSelect{position:static;transform:none;font:inherit;background:none;box-shadow:none;border:none;padding:0;gap:.65em}
-#lobby #tierSelect span{color:#fff7df;padding:0 .52em 0 0}
-#lobby #tierSelect button{padding:0 1.1em;height:2.35em}
-#lobby #tierSelect button[aria-pressed=true],#lobby #beginRace{background:#a34431;color:#fff9e7;box-shadow:inset 0 0 0 3px #a34431,inset 0 0 0 4px #ffedaf8f}
-#lobby #beginRace{font-size:1.15em;letter-spacing:.12em;height:2.35em;padding:0 1.6em}
+#lobby h1{font-size:min(8cqh,7cqw)}
 @media(orientation:portrait) and (pointer:coarse){#load article{transform:rotate(90deg);padding:0;white-space:nowrap}}
 
 #gaps{display:none}
-.racing #gaps{display:grid;grid-template-columns:auto auto;gap:.26em 1em;width:max-content;padding:.42em .7em;margin-top:1cqh;background:#041b30e8;color:white;border-radius:.45em;font-size:clamp(11px,2.34cqh,22px);font-variant-numeric:tabular-nums}
-#gaps span:first-child{color:#ff965c}#gaps span:nth-child(3){color:#69ffc6}
+.racing #gaps{display:contents}
+#gaps>div{position:absolute;left:50%;top:81%;transform:translate(-50%,-50%);display:flex;gap:.65em;padding:.28em .6em;background:#041b3066;color:#fff;border-radius:.45em;font-size:clamp(11px,2.25cqh,22px);text-shadow:0 1px 3px #001327;pointer-events:none}
+#gaps>div.close{left:72%;top:46%}
+#gaps>div.close+.close,#gaps>div:not(.close)+div:not(.close){margin-top:1.95em}
+#gaps div:first-child span{color:#ffbb89}#gaps div:last-child span{color:#86ffda}
 #gaps b{text-align:right;font-family:Consolas,monospace;min-width:6.6ch}
 #lights{position:absolute;left:50%;transform:translateX(-50%);top:19cqh;color:#fff;font:italic 1000 11cqh Arial;text-shadow:0 .04em #036480,0 0 .35em #39ffff;pointer-events:none}
 #stage.racing.mobile #routeRadar{width:19cqh}
@@ -342,7 +341,7 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 #steerLeft svg{transform:scaleX(-1)}
 #stage.mobile #jump{right:calc((var(--edgeWidth) - var(--keySize))/2);bottom:calc(var(--keyBottom) + var(--keySize) + 3cqh);
  width:var(--keySize);height:var(--keySize);border-radius:12%;font-size:calc(var(--keySize)*.288);font-weight:800}
-#stage.mobile #standing{top:46cqh;padding:.76cqh 1.25cqw}
+#stage.mobile #standing{top:26cqh;padding:.76cqh 1.25cqw}
 #stage.mobile #drive,#stage.mobile #hint{max-width:52cqw;white-space:normal;text-align:center;font-size:clamp(12px,2.8cqh,18px)}
 
 
@@ -352,7 +351,7 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 <canvas id="view"></canvas>
 <svg style="position:absolute;width:0;height:0"><defs><symbol id="wedge" viewBox="0 0 64 54"><g stroke="#a75412" stroke-width="2.7" stroke-linejoin="round"><path fill="#ffcb23" d="M5 25 32 6Q46 6 59 16V39L5 49Z"/><path d="M5 25 32 6Q46 6 59 16Z" fill="#ffed74"/></g><g fill="#e98910"><circle cx="17" cy="35" r="4.7"/><circle cx="35" cy="38" r="3"/><circle cx="46" cy="28" r="5.4"/><ellipse cx="33" cy="15" rx="5" ry="2.8"/></g></symbol></defs></svg>
 <header>
-<div class="routeStack"><button class="level" id="atlas" title="选关 (M)"><span id="levelIcon"></span><span><strong id="level"></strong><small id="progress"></small></span></button><div id="gaps" aria-label="时间差（秒）"><span>电脑1</span><b id="gap0"></b><span>电脑2</span><b id="gap1"></b></div><canvas id="routeRadar" width="360" height="360" role="img" aria-label="赛道小地图，青色箭头为当前位置，金圈为金环，橙色为障碍，绿旗为存档点，方格为终点"></canvas></div>
+<div id="gaps"><div><span>电脑1</span><b id="gap0"></b></div><div><span>电脑2</span><b id="gap1"></b></div></div><div class="routeStack"><button class="level" id="atlas" title="选关 (M)"><span id="levelIcon"></span><span><strong id="level"></strong><small id="progress"></small></span></button><canvas id="routeRadar" width="360" height="360" role="img" aria-label="赛道小地图，青色箭头为当前位置，金圈为金环，橙色为障碍，绿旗为存档点，方格为终点"></canvas></div>
 <div class="row toolbar"><button id="respawn" title="返回存档点 (R)" aria-label="返回存档点"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg></button>
 <button id="audio" title="声音" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M1 9h5l6-6v18l-6-6H1z"/><path id="waves" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" d="M15 8q4 4 0 8m3-12q8 8 0 16"/></svg></button>
 <button id="full" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="corners" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" d="M8 3H3v5m18 0V3h-5M3 16v5h5m8 0h5v-5"/></svg></button>
@@ -367,12 +366,12 @@ kbd{font:900 13px Arial,"Microsoft YaHei";color:#61361e;background:#fff9e4;paddi
 <div id="lights"></div>
 <div id="rush"></div><div id="raceClock"><div id="sector"></div><b id="raceTime" role="timer" aria-label="计时"></b></div><div id="distance"></div><div id="meter"><b id="km"></b><small>km/h</small></div><div id="drive"></div><div id="track"><div id="travel"></div><i class="redTeam" id="rivalDot0"></i><i class="greenTeam" id="rivalDot1"></i></div></div>
 <div id="veil" hidden><div class="panel" id="panel"><h1 id="title">滚动云游记</h1><p id="desc"></p><div class="row"><button id="go">继续</button></div></div></div>
-<section id="lobby" hidden><div class="petals" aria-hidden="true"><i style="left:0%;animation-duration:14s;animation-delay:-0s"></i><i style="left:47%;animation-duration:15s;animation-delay:-13s"></i><i style="left:94%;animation-duration:16s;animation-delay:-9s"></i><i style="left:42%;animation-duration:17s;animation-delay:-5s"></i><i style="left:89%;animation-duration:18s;animation-delay:-1s"></i><i style="left:37%;animation-duration:19s;animation-delay:-14s"></i><i style="left:84%;animation-duration:20s;animation-delay:-10s"></i><i style="left:32%;animation-duration:21s;animation-delay:-6s"></i><i style="left:79%;animation-duration:22s;animation-delay:-2s"></i><i style="left:27%;animation-duration:14s;animation-delay:-15s"></i><i style="left:74%;animation-duration:15s;animation-delay:-11s"></i><i style="left:22%;animation-duration:16s;animation-delay:-7s"></i><i style="left:69%;animation-duration:17s;animation-delay:-3s"></i><i style="left:17%;animation-duration:18s;animation-delay:-16s"></i><i style="left:64%;animation-duration:19s;animation-delay:-12s"></i><i style="left:12%;animation-duration:20s;animation-delay:-8s"></i><i style="left:59%;animation-duration:21s;animation-delay:-4s"></i><i style="left:7%;animation-duration:22s;animation-delay:-0s"></i><i style="left:54%;animation-duration:14s;animation-delay:-13s"></i><i style="left:2%;animation-duration:15s;animation-delay:-9s"></i><i style="left:49%;animation-duration:16s;animation-delay:-5s"></i><i style="left:96%;animation-duration:17s;animation-delay:-1s"></i><i style="left:44%;animation-duration:18s;animation-delay:-14s"></i><i style="left:91%;animation-duration:19s;animation-delay:-10s"></i></div>
+<section id="lobby" hidden>
 <div class="lobbyInner">
-<div class="lobbyHead"><h1>滚动云游记</h1><button id="wide">全屏</button></div>
+<div class="lobbyHead"><h1>滚动<em>云游记</em></h1><button id="wide">全屏</button></div>
 
 <div id="circuits"></div>
 <div class="lobbyBottom"><div id="tierSelect"><span>对手难度</span><button id="tier0">简单</button><button id="tier1">普通</button><button id="tier2">困难</button></div>
 <button id="beginRace">开始竞速</button></div>
 </div></section>
-</main><div id="load" role="status"><div class="petals" aria-hidden="true"><i style="left:0%;animation-duration:14s;animation-delay:-0s"></i><i style="left:47%;animation-duration:15s;animation-delay:-13s"></i><i style="left:94%;animation-duration:16s;animation-delay:-9s"></i><i style="left:42%;animation-duration:17s;animation-delay:-5s"></i><i style="left:89%;animation-duration:18s;animation-delay:-1s"></i><i style="left:37%;animation-duration:19s;animation-delay:-14s"></i><i style="left:84%;animation-duration:20s;animation-delay:-10s"></i><i style="left:32%;animation-duration:21s;animation-delay:-6s"></i><i style="left:79%;animation-duration:22s;animation-delay:-2s"></i><i style="left:27%;animation-duration:14s;animation-delay:-15s"></i><i style="left:74%;animation-duration:15s;animation-delay:-11s"></i><i style="left:22%;animation-duration:16s;animation-delay:-7s"></i><i style="left:69%;animation-duration:17s;animation-delay:-3s"></i><i style="left:17%;animation-duration:18s;animation-delay:-16s"></i><i style="left:64%;animation-duration:19s;animation-delay:-12s"></i><i style="left:12%;animation-duration:20s;animation-delay:-8s"></i><i style="left:59%;animation-duration:21s;animation-delay:-4s"></i><i style="left:7%;animation-duration:22s;animation-delay:-0s"></i><i style="left:54%;animation-duration:14s;animation-delay:-13s"></i><i style="left:2%;animation-duration:15s;animation-delay:-9s"></i><i style="left:49%;animation-duration:16s;animation-delay:-5s"></i><i style="left:96%;animation-duration:17s;animation-delay:-1s"></i><i style="left:44%;animation-duration:18s;animation-delay:-14s"></i><i style="left:91%;animation-duration:19s;animation-delay:-10s"></i></div><article><strong>滚动云游记</strong><p id="note">正在载入赛道…</p><div class="line"></div></article></div><script src="race.js?v=3" onload="document.getElementById('load').remove()" onerror="document.getElementById('note').innerText='下载失败，请刷新重试'"></script></body></html>
+</main><div id="load" role="status"><div class="petals" aria-hidden="true"><i style="left:0%;animation-duration:14s;animation-delay:-0s"></i><i style="left:47%;animation-duration:15s;animation-delay:-13s"></i><i style="left:94%;animation-duration:16s;animation-delay:-9s"></i><i style="left:42%;animation-duration:17s;animation-delay:-5s"></i><i style="left:89%;animation-duration:18s;animation-delay:-1s"></i><i style="left:37%;animation-duration:19s;animation-delay:-14s"></i><i style="left:84%;animation-duration:20s;animation-delay:-10s"></i><i style="left:32%;animation-duration:21s;animation-delay:-6s"></i><i style="left:79%;animation-duration:22s;animation-delay:-2s"></i><i style="left:27%;animation-duration:14s;animation-delay:-15s"></i><i style="left:74%;animation-duration:15s;animation-delay:-11s"></i><i style="left:22%;animation-duration:16s;animation-delay:-7s"></i><i style="left:69%;animation-duration:17s;animation-delay:-3s"></i><i style="left:17%;animation-duration:18s;animation-delay:-16s"></i><i style="left:64%;animation-duration:19s;animation-delay:-12s"></i><i style="left:12%;animation-duration:20s;animation-delay:-8s"></i><i style="left:59%;animation-duration:21s;animation-delay:-4s"></i><i style="left:7%;animation-duration:22s;animation-delay:-0s"></i><i style="left:54%;animation-duration:14s;animation-delay:-13s"></i><i style="left:2%;animation-duration:15s;animation-delay:-9s"></i><i style="left:49%;animation-duration:16s;animation-delay:-5s"></i><i style="left:96%;animation-duration:17s;animation-delay:-1s"></i><i style="left:44%;animation-duration:18s;animation-delay:-14s"></i><i style="left:91%;animation-duration:19s;animation-delay:-10s"></i></div><article><strong>滚动云游记</strong><p id="note">正在载入赛道…</p><div class="line"></div></article></div><script src="race.js?v=6" onload="document.getElementById('load').remove()" onerror="document.getElementById('note').innerText='下载失败，请刷新重试'"></script></body></html>
